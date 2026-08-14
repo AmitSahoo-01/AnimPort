@@ -1,0 +1,196 @@
+/* ==========================================================================
+   HERO SECTION STYLING — Premium Editorial Portfolio (Reference Design)
+   ========================================================================== */
+
+:root {
+  --bg-color: #fcfcfc;
+  --text-color: #000000;
+  --cta-bg: #e8e8e5;
+  --cta-bg-hover: #ddddd8;
+  --font-heading: 'Plus Jakarta Sans', 'Syne', -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* --- HERO CONTAINER --- */
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Crisp minimalist off-white background */
+.hero-bg-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: #fcfcfc;
+}
+
+/* --- CENTER TYPOGRAPHY --- */
+.hero-content-wrapper {
+  position: relative;
+  z-index: 10; /* Sitting above deep background images, below foreground images */
+  text-align: center;
+  max-width: 92vw;
+  padding: 2rem 1rem;
+  pointer-events: auto;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: clamp(3.4rem, 8vw, 7.5rem);
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+  color: var(--text-color);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title-line-wrap {
+  overflow: visible; /* Allows text to visually overlap behind/in front of layered cards */
+  display: block;
+  padding: 0.02em 0;
+}
+
+.title-line {
+  display: block;
+  will-change: transform, opacity;
+  transform-origin: center bottom;
+}
+
+/* --- CTA BUTTON --- */
+.hero-cta-wrapper {
+  position: relative;
+  z-index: 15;
+  margin-top: 3.5rem;
+  display: flex;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.hero-cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.75rem;
+  background-color: var(--cta-bg);
+  color: var(--text-color);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: -0.015em;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  text-decoration: none;
+}
+
+.hero-cta-button:hover {
+  background-color: var(--cta-bg-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.hero-cta-button:active {
+  transform: translateY(0);
+}
+
+.cta-arrow {
+  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+  display: flex;
+  align-items: center;
+}
+
+.hero-cta-button:hover .cta-arrow {
+  transform: translateX(4px);
+}
+
+/* --- FLOATING IMAGES ECOSYSTEM --- */
+.floating-image-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.floating-image-container {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+}
+
+.floating-image-inner {
+  position: relative;
+  border-radius: 0px; /* Sharp rectangular cards as shown in reference image */
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
+  will-change: transform, opacity, filter;
+  background-color: #eaeae7;
+  transform-origin: center center;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.floating-image-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Layering distinctions */
+.is-background-layer {
+  z-index: 3 !important; /* Layered behind typography */
+}
+
+.is-foreground-layer {
+  z-index: 12 !important; /* Layered in front of typography / floating around */
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: clamp(2.8rem, 8.5vw, 5.2rem);
+  }
+
+  .floating-image-inner {
+    transform: scale(0.82) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: clamp(2.2rem, 9.5vw, 3.6rem);
+    letter-spacing: -0.035em;
+  }
+
+  .hero-cta-wrapper {
+    margin-top: 2.4rem;
+  }
+
+  .hero-cta-button {
+    padding: 0.75rem 1.4rem;
+    font-size: 0.85rem;
+  }
+
+  .floating-image-inner {
+    transform: scale(0.68) !important;
+  }
+}

@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --font-inter: 'Inter', sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', monospace;
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
 }

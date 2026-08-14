@@ -1,6 +1,5 @@
-"use client";
 import gsap from "@/libs/gsap";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router-dom";
 import { useCallback } from "react";
 
 const STRIP_COUNT = 12;
@@ -19,7 +18,6 @@ const createStrips = () => {
   for (let i = 0; i < STRIP_COUNT; i++) {
     const strip = document.createElement("div");
     strip.style.cssText = `
-        
         flex: 1;
         height: 100%;
         background-color: #010101;
@@ -44,7 +42,7 @@ const removeOverlay = () => {
 const useViewTransition = () => {
   removeOverlay();
 
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const navigateTo = useCallback(
     (href) => {
@@ -61,7 +59,7 @@ const useViewTransition = () => {
           from: "edges",
         },
         onComplete: () => {
-          router.push(href);
+          navigate(href);
 
           gsap.to(strips, {
             scaleY: 0,
@@ -78,7 +76,7 @@ const useViewTransition = () => {
         },
       });
     },
-    [router],
+    [navigate],
   );
 
   return { navigateTo };

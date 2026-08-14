@@ -1,7 +1,6 @@
-"use client";
-
 import { useEffect } from "react";
 import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -21,9 +20,10 @@ export default function useLenis() {
     lenis.on("scroll", ScrollTrigger.update);
 
     // Use GSAP ticker instead of requestAnimationFrame
-    gsap.ticker.add((time) => {
+    const tickerCallback = (time) => {
       lenis.raf(time * 1000);
-    });
+    };
+    gsap.ticker.add(tickerCallback);
 
     // Prevent lag from GSAP ticker smoothing
     gsap.ticker.lagSmoothing(0);
@@ -32,10 +32,7 @@ export default function useLenis() {
     ScrollTrigger.refresh();
 
     return () => {
-      gsap.ticker.remove((time) => {
-        lenis.raf(time * 1000);
-      });
-
+      gsap.ticker.remove(tickerCallback);
       lenis.destroy();
       ScrollTrigger.killAll();
     };

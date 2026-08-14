@@ -1,4 +1,3 @@
-"use client";
 import { useRef } from "react";
 import TextReveal from "./TextReveal";
 import gsap, { ScrollTrigger, useGSAP } from "@/libs/gsap";
@@ -51,8 +50,12 @@ const ProjectPage = ({ project, nextProject }) => {
   const { navigateTo } = useViewTransition();
 
   const handleClick = () => {
-    navigateTo(`/project/${nextProject.slug}`);
+    if (nextProject) {
+      navigateTo(`/project/${nextProject.slug}`);
+    }
   };
+
+  if (!project) return null;
 
   return (
     <>
@@ -103,7 +106,7 @@ const ProjectPage = ({ project, nextProject }) => {
             </div>
           </div>
         </section>
-        {project.gallery.map((elem, idx) => {
+        {project.gallery?.map((elem, idx) => {
           return (
             <section key={idx} className="h-screen w-full">
               <div
@@ -116,10 +119,12 @@ const ProjectPage = ({ project, nextProject }) => {
           );
         })}
 
-        <footer className="h-screen flex items-center justify-center w-full">
-          <h1>Next Project</h1>
-          <h1 onClick={handleClick}>{nextProject.title}</h1>
-        </footer>
+        {nextProject && (
+          <footer className="h-screen flex items-center justify-center w-full flex-col cursor-pointer" onClick={handleClick}>
+            <h1 className="text-2xl text-gray-500 mb-2">Next Project</h1>
+            <h1 className="text-5xl font-bold hover:underline">{nextProject.title}</h1>
+          </footer>
+        )}
       </main>
     </>
   );
